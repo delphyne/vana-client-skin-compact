@@ -1,0 +1,13 @@
+name = "Compact Skin"
+version = "0.1.0"
+description = "The modern interface with smaller text, tighter rows and less room inside its windows, so it takes less of the screen."
+authors = ["delphyne"]
+# ui.native: the sizes are set through ui.skin. Nothing is read from the game and nothing is sent.
+permissions = ["ui.native"]
+
+[settings.density]
+type = "enum"
+options = ["Compact", "Dense"]
+default = "Compact"
+label = "Density"
+help = "Compact: body text at 14 points, rows and padding a little tighter. Dense: text at 13 points, rows and padding tighter still."
