@@ -1,5 +1,9 @@
 # Compact Skin for vana-client
 
+> **Needs the fork: this mod does not work with upstream vana-client.** It uses skin calls that [lenonk/vana-client](https://github.com/lenonk/vana-client)
+> does not have yet. They are in the fork [delphyne/vana-client](https://github.com/delphyne/vana-client), on its `integration` branch. On an upstream client the mod
+> loads, writes one warning to the client's log and changes nothing. See "What it needs".
+
 Makes [vana-client](https://github.com/lenonk/vana-client)'s modern interface take less of the screen: smaller
 text, tighter list rows and less room between a window's frame and its contents. Colours, frames and art stay the
 client's. It is a skin and nothing else: unloading it gives the client's own sizes back, and it reads nothing from
