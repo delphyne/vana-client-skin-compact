@@ -5,7 +5,7 @@ local function client(opts)
   opts = opts or {}
   local c = { density = opts.density or "Compact", metrics = {}, warnings = {}, resets = 0 }
   local handlers = {}
-  local known = { text = {}, title = {}, small = {}, pad = {} }
+  local known = { ui = {}, title = {}, small = {}, pad = {} }
   if not opts.no_rows then known.rows = {} end
   local skin = {
     reset = function()
@@ -36,18 +36,18 @@ end
 
 return {
   ["at load the sizes are set"] = function()
-    T.equal(client().metrics, { text = 14, title = 15.5, small = 12.5, pad = 0.65, rows = 0.85 })
+    T.equal(client().metrics, { ui = 14, title = 15.5, small = 12.5, pad = 0.65, rows = 0.85 })
   end,
 
   ["a client without the rows metric takes the others"] = function()
-    T.equal(client({ no_rows = true }).metrics, { text = 14, title = 15.5, small = 12.5, pad = 0.65 })
+    T.equal(client({ no_rows = true }).metrics, { ui = 14, title = 15.5, small = 12.5, pad = 0.65 })
   end,
 
   ["a changed density sets the sizes again"] = function()
     local c = client()
     c.density = "Dense"
     c.fire("settings_changed", "density", "Dense")
-    T.equal(c.metrics.text, 13)
+    T.equal(c.metrics.ui, 13)
     T.equal(c.resets, 2)
   end,
 
